@@ -68,32 +68,33 @@ window.trackRecentlyViewed = function (productId) {
 
 // 4. Enforce Consent & Purge Cookies Immediately on Opt-Out
 function handleConsentState(consent) {
-  // Analytics cleanup
+  // 1. Analytics cleanup
   if (!consent.analytics) {
     document.cookie.split(";").forEach((c) => {
-      const name = c.split("=").trim();
+      const name = c.split("=")[0].trim();
       if (name === "_ga" || name.startsWith("_ga_") || name === "_gid") expireCookie(name);
     });
   }
 
-  // Marketing cleanup
+  // 2. Marketing cleanup
   if (!consent.marketing) {
     document.cookie.split(";").forEach((c) => {
-      const name = c.split("=").trim();
+      const name = c.split("=")[0].trim();
       if (name.startsWith("_gcl_") || name === "ps_ads_campaign") expireCookie(name);
     });
   }
 
-  // Functional cleanup & restoration
+  // 3. Functional cleanup & restoration
   if (!consent.functional) {
-  ["theme", "ps_theme", "ps_recent_views", "ps_sort", "ps_wishlist"].forEach(expireCookie);
-  ["theme", "ps_theme", "ps_recent_views", "ps_sort", "ps_wishlist"].forEach((k) => localStorage.removeItem(k));
-  document.documentElement.removeAttribute("data-theme");
-} else {
-    const savedTheme = localStorage.getItem("ps_theme");
+    ["theme", "ps_theme", "ps_recent_views", "ps_sort", "ps_wishlist"].forEach(expireCookie);
+    ["theme", "ps_theme", "ps_recent_views", "ps_sort", "ps_wishlist"].forEach((k) => localStorage.removeItem(k));
+    document.documentElement.removeAttribute("data-theme");
+  } else {
+    const savedTheme = localStorage.getItem("ps_theme") || localStorage.getItem("theme");
     if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
   }
 }
+
 
 window.TruePrivacyQueue = window.TruePrivacyQueue || [];
 window.TruePrivacyQueue.push((tp) => {
