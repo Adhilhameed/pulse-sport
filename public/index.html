@@ -3,7 +3,8 @@
 <head>
   <script src="https://cdn.truecookieconsent.com/js/latest/banner.js"
     data-key="tp_ck_GRRuAXhgMMEsnjTS" async></script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PH9NGT88"></script>
+  <script type="text/plain" data-tp-category="analytics"
+  src="https://www.googletagmanager.com/gtm.js?id=GTM-PH9NGT88"></script>
  <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -270,8 +271,13 @@
   <script src="/js/app.js"></script>
   <script src="/js/auth.js"></script>
 
-  <script>
-  function setTheme(t){ localStorage.setItem('theme', t); document.cookie = 'theme='+t+'; path=/; max-age=31536000'; }
+  <script>function setTheme(){}</script>
+
+ <script type="text/plain" data-tp-category="functional">
+  window.setTheme = function(t){
+    localStorage.setItem('theme', t);
+    document.cookie = 'theme=' + t + '; path=/; max-age=31536000';
+  };
  </script>
 
   <!--
