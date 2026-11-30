@@ -5,26 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PulseSport — Performance Athletic Gear</title>
   <link rel="stylesheet" href="/css/styles.css">
-   <!-- 1. TruePrivacy Consent Banner (Sets Consent Mode defaults & updates on save) -->
+  <!-- 1. TruePrivacy banner: must load first so Consent Mode defaults exist before GTM starts -->
   <script src="https://cdn.truecookieconsent.com/js/latest/banner.js"
     data-key="tp_ck_GRRuAXhgMMEsnjTS"></script>
 
-  <!-- 2. Google Tag Manager (Contains GA4 + Conversion Linker; obeys Consent Mode) -->
-    <!-- 2. Google Tag Manager (Contains GA4 + Conversion Linker; obeys Consent Mode) -->
-   <script>
+  <!-- 2. Google Tag Manager (GA4 inside the container; obeys Consent Mode) -->
+  <script>
     window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
   </script>
-  <script async src="https://googletagmanager.com"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PH9NGT88"></script>
 
-
-  <!-- 3. Functional Storage & Immediate Cookie Cleanup on Opt-Out -->
+  <!-- 3. Functional storage, theme switcher and cleanup on opt-out -->
   <script src="/js/consent-manager.js" defer></script>
-  <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
- </script>
 </head>
 <body>
 
@@ -282,14 +276,10 @@
   <script src="/js/app.js"></script>
   <script src="/js/auth.js"></script>
 
-  <script>function setTheme(){}</script>
-
- <script type="text/plain" data-tp-category="functional">
-  window.setTheme = function(t){
-    localStorage.setItem('theme', t);
-    document.cookie = 'theme=' + t + '; path=/; max-age=31536000';
-  };
- </script>
+  <!-- MARKETING test script: blocked by TruePrivacy until Marketing is ON, then sets a marketing cookie -->
+  <script type="text/plain" data-tp-category="marketing">
+    document.cookie = 'ps_ads_campaign=summer2026; max-age=2592000; path=/; SameSite=Lax';
+  </script>
 
   <!--
     ╔══════════════════════════════════════════════════════════════╗

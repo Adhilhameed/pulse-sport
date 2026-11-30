@@ -20,6 +20,12 @@
       background-color: var(--bg-primary);
       color: var(--text-primary);
     }
+    :root[data-theme="light"] .site-header { background: rgba(255,255,255,0.9); }
+    :root[data-theme="light"] .hero { background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 50%, #f8fafc 100%); }
+    :root[data-theme="light"] .product-card-image,
+    :root[data-theme="light"] .modal-image { background: #f1f5f9; }
+    :root[data-theme="light"] .newsletter { background: linear-gradient(135deg, #e0e7ff, #dbeafe); }
+    :root[data-theme="light"] ::-webkit-scrollbar-thumb { background: #cbd5e1; }
   `;
   document.head.appendChild(style);
 })();
@@ -50,7 +56,9 @@ function isMarketingAllowed() {
 
 // 2. Light / Dark Theme Switcher
 window.setTheme = function (theme) {
+  // The visible switch always works (no storage involved).
   document.documentElement.setAttribute("data-theme", theme);
+  // Remembering the choice is a Functional purpose: only store it with consent.
   if (isFunctionalAllowed()) {
     document.cookie = `ps_theme=${encodeURIComponent(theme)}; max-age=2592000; path=/; SameSite=Lax`;
     localStorage.setItem("ps_theme", theme);
