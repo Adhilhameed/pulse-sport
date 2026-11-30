@@ -354,7 +354,7 @@ const App = {
       localStorage.setItem('ps_wishlist', JSON.stringify(updated));
       document.cookie = `ps_wishlist=${encodeURIComponent(updated.join(','))}; max-age=2592000; path=/; SameSite=Lax`;
     }
-
+  
     try {
       await fetch('/api/user/wishlist/toggle', {
         method: 'POST',

@@ -86,10 +86,10 @@ function handleConsentState(consent) {
 
   // Functional cleanup & restoration
   if (!consent.functional) {
-    ["ps_theme", "ps_recent_views", "ps_sort", "ps_wishlist"].forEach(expireCookie);
-    ["ps_theme", "ps_recent_views", "ps_sort", "ps_wishlist"].forEach((k) => localStorage.removeItem(k));
-    document.documentElement.removeAttribute("data-theme");
-  } else {
+  ["theme", "ps_theme", "ps_recent_views", "ps_sort", "ps_wishlist"].forEach(expireCookie);
+  ["theme", "ps_theme", "ps_recent_views", "ps_sort", "ps_wishlist"].forEach((k) => localStorage.removeItem(k));
+  document.documentElement.removeAttribute("data-theme");
+} else {
     const savedTheme = localStorage.getItem("ps_theme");
     if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
   }
