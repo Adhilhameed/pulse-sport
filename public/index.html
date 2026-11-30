@@ -1,14 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <script src="https://cdn.truecookieconsent.com/js/latest/banner.js"
+  <script src="https://cdn.truecookieconsent.com/js/latest/banner.js"
     data-key="tp_ck_GRRuAXhgMMEsnjTS" async></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-Z9W93ZF7XK"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PulseSport — Performance Athletic Gear</title>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
+
+  <div style="padding:8px;background:#222">
+  <button onclick="setTheme('light')">Light</button>
+  <button onclick="setTheme('dark')">Dark</button>
+  </div>
 
   <!-- ═══════ HEADER ═══════ -->
   <header class="site-header">
@@ -258,6 +269,10 @@
   <!-- ═══════ SCRIPTS ═══════ -->
   <script src="/js/app.js"></script>
   <script src="/js/auth.js"></script>
+
+  <script>
+  function setTheme(t){ localStorage.setItem('theme', t); document.cookie = 'theme='+t+'; path=/; max-age=31536000'; }
+ </script>
 
   <!--
     ╔══════════════════════════════════════════════════════════════╗
