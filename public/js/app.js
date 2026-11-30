@@ -111,6 +111,7 @@ const App = {
 
   // ─── PRODUCT DETAIL MODAL ────────────────────────────────────
   async openProduct(id) {
+    if (typeof trackRecentlyViewed === 'function') trackRecentlyViewed(id);
     try {
       const res = await fetch(`/api/products/${id}`);
       const data = await res.json();
@@ -347,6 +348,13 @@ const App = {
 
   // ─── WISHLIST ─────────────────────────────────────────────────
   async toggleWishlist(productId) {
+    if (typeof isFunctionalAllowed === 'function' && isFunctionalAllowed()) {
+  const list = JSON.parse(localStorage.getItem('ps_wishlist') || '[]');
+  const updated = list.includes(productId) ? list.filter(x => x !== productId) : [...list, productId];
+  localStorage.setItem('ps_wishlist', JSON.stringify(updated));
+  document.cookie = `ps_wishlist=${encodeURIComponent(updated.join(','))}; max-age=2592000; path=/; SameSite=Lax`;
+}
+
     await fetch('/api/user/wishlist/toggle', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -366,6 +374,10 @@ const App = {
 
   async setSort(sort) {
     this.sortBy = sort;
+    if (typeof isFunctionalAllowed === 'function' && isFunctionalAllowed()) {
+  document.cookie = `ps_sort=${encodeURIComponent(sort)}; max-age=2592000; path=/; SameSite=Lax`;
+  localStorage.setItem('ps_sort', sort);
+}
     await this.loadProducts();
     this.renderProducts();
   },
