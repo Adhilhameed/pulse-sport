@@ -8,11 +8,16 @@
 
    <script type="text/plain" data-tp-category="marketing"
     src="https://googletagmanager.com"></script>
+   <!-- MARKETING: Blocked until 'marketing' is ON -->
   <script type="text/plain" data-tp-category="marketing">
-    gtag('config', 'AW-XXXXXXXXX');
+    // Simulates Google Ads Conversion Linker (_gcl_au) when Marketing consent is granted
+    const ts = Math.floor(Date.now() / 1000);
+    const rand = Math.floor(Math.random() * 2147483647);
+    document.cookie = `_gcl_au=1.1.${rand}.${ts}; max-age=7776000; path=/; SameSite=Lax`;
+    document.cookie = `ps_ads_campaign=spring_promo_2026; max-age=2592000; path=/; SameSite=Lax`;
   </script>
-  <script src="/js/consent-manager.js"></script>
-  
+  <script src="/js/consent-manager.js" defer></script>
+
  <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
