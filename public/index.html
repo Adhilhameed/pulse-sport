@@ -1,32 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="https://cdn.truecookieconsent.com/js/latest/banner.js"
-    data-key="tp_ck_GRRuAXhgMMEsnjTS" async></script>
-  <script type="text/plain" data-tp-category="analytics"
-  src="https://www.googletagmanager.com/gtm.js?id=GTM-PH9NGT88"></script>
-
-   <script type="text/plain" data-tp-category="marketing"
-    src="https://googletagmanager.com"></script>
-   <!-- MARKETING: Blocked until 'marketing' is ON -->
-  <script type="text/plain" data-tp-category="marketing">
-    // Simulates Google Ads Conversion Linker (_gcl_au) when Marketing consent is granted
-    const ts = Math.floor(Date.now() / 1000);
-    const rand = Math.floor(Math.random() * 2147483647);
-    document.cookie = `_gcl_au=1.1.${rand}.${ts}; max-age=7776000; path=/; SameSite=Lax`;
-    document.cookie = `ps_ads_campaign=spring_promo_2026; max-age=2592000; path=/; SameSite=Lax`;
-  </script>
-  <script src="/js/consent-manager.js" defer></script>
-
- <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
- </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PulseSport — Performance Athletic Gear</title>
   <link rel="stylesheet" href="/css/styles.css">
+   <!-- 1. TruePrivacy Consent Banner (Sets Consent Mode defaults & updates on save) -->
+  <script src="https://cdn.truecookieconsent.com/js/latest/banner.js"
+    data-key="tp_ck_GRRuAXhgMMEsnjTS"></script>
+
+  <!-- 2. Google Tag Manager (Contains GA4 + Conversion Linker; obeys Consent Mode) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s),
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://googletagmanager.com;
+  })(window,document,'script','dataLayer','GTM-PH9NGT88');</script>
+
+  <!-- 3. Functional Storage & Immediate Cookie Cleanup on Opt-Out -->
+  <script src="/js/consent-manager.js" defer></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+ </script>
 </head>
 <body>
 
