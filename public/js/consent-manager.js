@@ -1,3 +1,29 @@
+// 1. Inject Light/Dark theme CSS variables so the Light/Dark buttons visibly work
+(function injectThemeStyles() {
+  if (document.getElementById("ps-theme-vars")) return;
+  const style = document.createElement("style");
+  style.id = "ps-theme-vars";
+  style.textContent = `
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-input: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+    }
+    :root[data-theme="light"] body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+  `;
+  document.head.appendChild(style);
+})();
+
 function expireCookie(name) {
   const host = window.location.hostname;
   const rootDomain = "." + host.split(".").slice(-2).join(".");
@@ -22,34 +48,27 @@ function isMarketingAllowed() {
   return Boolean(getTruePrivacyConsent().marketing);
 }
 
-// Wrap existing setTheme if already defined, otherwise define it
-const _originalSetTheme = typeof window.setTheme === "function" ? window.setTheme : null;
-
+// 2. Light / Dark Theme Switcher
 window.setTheme = function (theme) {
-  if (_originalSetTheme) {
-    _originalSetTheme(theme);
-  } else {
-    document.documentElement.setAttribute("data-theme", theme);
-    document.body.classList.toggle("dark", theme === "dark");
-    document.body.classList.toggle("light", theme === "light");
-  }
-
+  document.documentElement.setAttribute("data-theme", theme);
   if (isFunctionalAllowed()) {
     document.cookie = `ps_theme=${encodeURIComponent(theme)}; max-age=2592000; path=/; SameSite=Lax`;
     localStorage.setItem("ps_theme", theme);
   }
 };
 
-function trackRecentlyViewed(productId) {
+// 3. Recently Viewed Tracker
+window.trackRecentlyViewed = function (productId) {
   if (!isFunctionalAllowed()) return;
   const list = JSON.parse(localStorage.getItem("ps_recent_views") || "[]");
   const updated = [productId, ...list.filter((id) => id !== productId)].slice(0, 6);
   localStorage.setItem("ps_recent_views", JSON.stringify(updated));
   document.cookie = `ps_recent_views=${encodeURIComponent(updated.join(","))}; max-age=2592000; path=/; SameSite=Lax`;
-}
+};
 
+// 4. Enforce Consent & Purge Cookies Immediately on Opt-Out
 function handleConsentState(consent) {
-  // 1. Analytics cleanup
+  // Analytics cleanup
   if (!consent.analytics) {
     document.cookie.split(";").forEach((c) => {
       const name = c.split("=").trim();
@@ -57,7 +76,7 @@ function handleConsentState(consent) {
     });
   }
 
-  // 2. Marketing cleanup
+  // Marketing cleanup
   if (!consent.marketing) {
     document.cookie.split(";").forEach((c) => {
       const name = c.split("=").trim();
@@ -65,15 +84,14 @@ function handleConsentState(consent) {
     });
   }
 
-  // 3. Functional cleanup & restoration
+  // Functional cleanup & restoration
   if (!consent.functional) {
     ["ps_theme", "ps_recent_views", "ps_sort", "ps_wishlist"].forEach(expireCookie);
     ["ps_theme", "ps_recent_views", "ps_sort", "ps_wishlist"].forEach((k) => localStorage.removeItem(k));
     document.documentElement.removeAttribute("data-theme");
-    document.body.classList.remove("dark", "light");
   } else {
     const savedTheme = localStorage.getItem("ps_theme");
-    if (savedTheme) window.setTheme(savedTheme);
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
   }
 }
 

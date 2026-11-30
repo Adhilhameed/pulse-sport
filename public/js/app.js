@@ -347,20 +347,26 @@ const App = {
   },
 
   // ─── WISHLIST ─────────────────────────────────────────────────
-  async toggleWishlist(productId) {
+    async toggleWishlist(productId) {
     if (typeof isFunctionalAllowed === 'function' && isFunctionalAllowed()) {
-  const list = JSON.parse(localStorage.getItem('ps_wishlist') || '[]');
-  const updated = list.includes(productId) ? list.filter(x => x !== productId) : [...list, productId];
-  localStorage.setItem('ps_wishlist', JSON.stringify(updated));
-  document.cookie = `ps_wishlist=${encodeURIComponent(updated.join(','))}; max-age=2592000; path=/; SameSite=Lax`;
-}
+      const list = JSON.parse(localStorage.getItem('ps_wishlist') || '[]');
+      const updated = list.includes(productId) ? list.filter(x => x !== productId) : [...list, productId];
+      localStorage.setItem('ps_wishlist', JSON.stringify(updated));
+      document.cookie = `ps_wishlist=${encodeURIComponent(updated.join(','))}; max-age=2592000; path=/; SameSite=Lax`;
+    }
 
-    await fetch('/api/user/wishlist/toggle', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ productId })
-    });
+    try {
+      await fetch('/api/user/wishlist/toggle', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId })
+      });
+    } catch (e) {}
+
+    this.showToast('Wishlist updated');
   },
+
 
   // ─── FILTERING & SEARCH ──────────────────────────────────────
   async setCategory(cat) {
