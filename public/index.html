@@ -9,13 +9,15 @@
   <script src="https://cdn.truecookieconsent.com/js/latest/banner.js"
     data-key="tp_ck_GRRuAXhgMMEsnjTS"></script>
 
-  <!-- 2. Google Tag Manager (GA4 inside the container; obeys Consent Mode) -->
+  <!-- 2. Google Tag Manager: HELD by TruePrivacy until the visitor allows Analytics.
+       Nothing is requested from Google before consent. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PH9NGT88"></script>
+  <script type="text/plain" data-tp-category="analytics"
+    src="https://www.googletagmanager.com/gtm.js?id=GTM-PH9NGT88"></script>
 
   <!-- 3. Functional storage, theme switcher and cleanup on opt-out -->
   <script src="/js/consent-manager.js" defer></script>
