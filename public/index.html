@@ -11,10 +11,11 @@
 
   <!-- 2. Google Tag Manager (Contains GA4 + Conversion Linker; obeys Consent Mode) -->
     <!-- 2. Google Tag Manager (Contains GA4 + Conversion Linker; obeys Consent Mode) -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s),
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://googletagmanager.com;
-  })(window,document,'script','dataLayer','GTM-PH9NGT88');</script>
+   <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <script async src="https://googletagmanager.com"></script>
 
 
   <!-- 3. Functional Storage & Immediate Cookie Cleanup on Opt-Out -->
