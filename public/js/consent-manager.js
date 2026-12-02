@@ -1,7 +1,7 @@
 // TEST SWITCH: when false, the site does NOT delete Google cookies (_ga*, _gcl_*) on opt-out,
 // so you can see whether the TruePrivacy banner removes them by itself (BUG-2).
 // Set to true to make the site delete them as a workaround.
-const CLEAN_GOOGLE_COOKIES = false;
+const CLEAN_GOOGLE_COOKIES = true;
 
 // 1. Inject Light/Dark theme CSS variables so the Light/Dark buttons visibly work
 (function injectThemeStyles() {
