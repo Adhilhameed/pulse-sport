@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PulseSport — Performance Athletic Gear</title>
   <link rel="stylesheet" href="/css/styles.css">
-  <!-- 1. TruePrivacy banner: must load first so Consent Mode defaults exist before GTM starts -->
-  <script src="https://cdn.truecookieconsent.com/js/latest/banner.js"
-    data-key="tp_ck_GRRuAXhgMMEsnjTS"></script>
 
-  <!-- 2. Google Tag Manager: HELD by TruePrivacy until the visitor allows Analytics.
-       Nothing is requested from Google before consent. -->
+  <script src="https://cdn.truecookieconsent.com/js/latest/banner.js"
+    data-key="tp_ck_GRRuAXhgMMEsnjTS" async></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -19,7 +17,6 @@
   <script type="text/plain" data-tp-category="analytics"
     src="https://www.googletagmanager.com/gtm.js?id=GTM-PH9NGT88"></script>
 
-  <!-- 3. Functional storage, theme switcher and cleanup on opt-out -->
   <script src="/js/consent-manager.js" defer></script>
 </head>
 <body>
@@ -29,7 +26,7 @@
   <button onclick="setTheme('dark')">Dark</button>
   </div>
 
-  <!-- ═══════ HEADER ═══════ -->
+ 
   <header class="site-header">
     <div class="header-inner">
       <div class="logo" onclick="App.clearFilters()">
@@ -73,7 +70,6 @@
     </div>
   </header>
 
-  <!-- ═══════ HERO BANNER ═══════ -->
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-badge">
@@ -94,7 +90,6 @@
     </div>
   </section>
 
-  <!-- ═══════ FEATURES STRIP ═══════ -->
   <div class="features-strip">
     <div class="feature-item">
       <div class="feature-icon">
@@ -122,7 +117,6 @@
     </div>
   </div>
 
-  <!-- ═══════ PRODUCT CATALOG ═══════ -->
   <section class="section">
     <div class="section-header">
       <div>
@@ -151,11 +145,10 @@
     </div>
 
     <div id="product-grid" class="product-grid">
-      <!-- Products rendered by JS -->
+      
     </div>
   </section>
 
-  <!-- ═══════ NEWSLETTER ═══════ -->
   <section class="newsletter">
     <div class="newsletter-inner">
       <h3>Get 15% Off Your First Order</h3>
@@ -167,7 +160,6 @@
     </div>
   </section>
 
-  <!-- ═══════ FOOTER ═══════ -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-grid">
@@ -220,7 +212,6 @@
     </div>
   </footer>
 
-  <!-- ═══════ PRODUCT DETAIL MODAL ═══════ -->
   <div id="product-modal" class="modal-overlay">
     <div class="modal-content">
       <div id="modal-body" class="modal-body"></div>
@@ -240,7 +231,6 @@
     <div id="cart-summary" class="cart-summary"></div>
   </aside>
 
-  <!-- ═══════ LOGIN MODAL ═══════ -->
   <div id="auth-modal" class="auth-overlay" style="display:none">
     <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
       <button class="auth-close" type="button" onclick="Auth.closeModal()" aria-label="Close">
@@ -266,7 +256,6 @@
     </div>
   </div>
 
-  <!-- ═══════ TOAST ═══════ -->
   <div id="toast" class="toast">
     <div class="toast-icon">
       <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -274,7 +263,6 @@
     <span id="toast-message"></span>
   </div>
 
-  <!-- ═══════ SCRIPTS ═══════ -->
   <script src="/js/app.js"></script>
   <script src="/js/auth.js"></script>
 
